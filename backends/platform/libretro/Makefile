@@ -229,7 +229,7 @@ else ifeq ($(platform), libounce)
    DEFINES += $(SWITCH2_CPU) -mtp=soft -fPIC -ftls-model=initial-exec
    DEFINES += -D__SWITCH__ -D__SWITCH2__ -U__linux__ -U__linux -I$(DEVKITPRO)/libounce/include
    DEFINES += -DHAVE_POSIX_MEMALIGN=1 -DUSE_CXX11 -D__arm64__ -D__ARM_NEON__
-   CXXFLAGS += -std=gnu++11
+   CXXFLAGS += -std=gnu++11 -fpermissive
    # switch2vars.sh with OUNCE_SHARED=1 (the buildbot) has the specs in LDFLAGS
    # already; given twice, the linker script is an error
    LDFLAGS += -shared $(if $(findstring switch_shared.specs,$(LDFLAGS)),,-specs=$(DEVKITPRO)/libounce/switch_shared.specs)
